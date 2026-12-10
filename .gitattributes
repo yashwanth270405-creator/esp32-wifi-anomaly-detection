@@ -1,0 +1,3 @@
+# Evidence files must stay byte-for-byte identical or their SHA-256 hashes stop matching
+evidence/** -text
+*.csv -text
