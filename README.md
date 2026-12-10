@@ -12,7 +12,6 @@ logger.py                   Reads the serial stream, writes evidence/ and the cu
 analysis/train_model.py     Cleans captures, trains and evaluates both models
 analysis/*.png, *.csv       Output from the run described in the report
 evidence/                   The four captures and chain_of_custody.csv
-docs/Technical_Report.docx  Full write-up with results
 docs/wiring_diagram.png     OLED wiring diagram
 ```
 
@@ -59,7 +58,7 @@ docs/wiring_diagram.png     OLED wiring diagram
 | Isolation Forest | 0.25 | 0.000 |
 | Random Forest | 0.87 | 0.429 |
 
-The Random Forest caught 61 of 62 flood windows but only 36 of 50 deauth windows, and it flagged 43% of normal windows too. The deauth test produced very few deauth frames at the sensor, so most of what the model learned was traffic volume. See the report for the full discussion.
+The Random Forest caught 61 of 62 flood windows but only 36 of 50 deauth windows, and it flagged 43% of normal windows too. The deauth test produced very few deauth frames at the sensor, so most of what the model learned was traffic volume.
 
 ## Checking the evidence
 
