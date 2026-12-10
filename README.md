@@ -9,6 +9,7 @@ Built for the Mobile Network Forensics internal assessment, MSc Digital Forensic
 ```
 firmware/firmware.ino       ESP32-S3 sniffer + SSD1306 OLED display
 logger.py                   Reads the serial stream, writes evidence/ and the custody log
+logger1.py                  Same logging as a web dashboard on localhost:8000
 analysis/train_model.py     Cleans captures, trains and evaluates both models
 analysis/*.png, *.csv       Output from the training run
 evidence/                   The four captures and chain_of_custody.csv
@@ -41,6 +42,12 @@ docs/wiring_diagram.png     OLED wiring diagram
    python logger.py COM7
    ```
    Enter a label (`normal`, `deauthtest`, `floodtest`, ...) and your name. Press Ctrl+C to stop. The capture goes into `evidence/` and its hash into `evidence/chain_of_custody.csv`.
+   **Or use the web dashboard** instead of the command line:
+   ```
+   python logger1.py
+   ```
+   Open http://localhost:8000 in a browser, pick the COM port, enter a label and your name, and click **Start capture**. It shows live packet and deauth charts, flags windows at 10 or more deauth frames per second, and saves, hashes and logs each capture exactly like `logger.py`. The **Verify all hashes** button re-checks every file against the custody log. Keep `logger1.py` next to `logger.py`, because it reuses that file's functions. It only listens on 127.0.0.1, so other machines on your network can't start captures.
+
 3. Train and evaluate:
    ```
    python analysis/train_model.py
