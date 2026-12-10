@@ -13,6 +13,7 @@ analysis/train_model.py     Cleans captures, trains and evaluates both models
 analysis/*.png, *.csv       Output from the run described in the report
 evidence/                   The four captures and chain_of_custody.csv
 docs/Technical_Report.docx  Full write-up with results
+docs/wiring_diagram.png     OLED wiring diagram
 ```
 
 ## Hardware
@@ -20,6 +21,17 @@ docs/Technical_Report.docx  Full write-up with results
 - ESP32-S3 development board
 - SSD1306 128x64 OLED on I2C (SDA = GPIO 8, SCL = GPIO 9, address 0x3C)
 - A test router locked to 2.4 GHz channel 1
+
+### Wiring
+
+![ESP32-S3 to SSD1306 OLED wiring](docs/wiring_diagram.png)
+
+| OLED pin | ESP32-S3 pin |
+|---|---|
+| VCC | 3V3 |
+| GND | GND |
+| SCL | GPIO 9 |
+| SDA | GPIO 8 |
 
 ## How to run
 
